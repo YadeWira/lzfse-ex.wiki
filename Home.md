@@ -52,7 +52,9 @@ size_t n = lzfse_encode_buffer(dst, bound, src, src_size, NULL);
 
 ## Status
 
-The current stable release is **1.0.3**. It has been validated by zpaq-std's
+The current stable release is **1.0.3**, integrated as the LZFSE codec of
+[zpaq-std 1.6.0](https://github.com/YadeWira/zpaq-std/releases/tag/v1.6.0)
+(its `-ma:lzfse` output is byte-for-byte identical to Apple's encoder). It has been validated by zpaq-std's
 `codec_check` (23,000+ damaged blocks under ASan/UBSan, no failures) and its
 encoder output is byte-for-byte identical to Apple's for inputs below 64 MiB.
 
