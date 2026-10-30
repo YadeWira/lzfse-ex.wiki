@@ -70,9 +70,13 @@ free disk space.
 ./scripts/ci-matrix.sh
 ```
 
-Builds and tests every target available on a Linux host: x86, x86-64, ARM,
-ARM64 (qemu-user), Windows x86/x64 (MinGW-w64 + Wine) and the sanitizer
-build. See [Building](Building).
+Builds and tests every target available on a Linux host: x86, x86-64, ARM64
+(qemu-user), Windows x86/x64 (MinGW-w64 + Wine) and the sanitizer build. See
+[Building](Building).
+
+Windows XP SP3 x86 is tested by hand (GitHub has no XP runners): the x86
+binaries are copied to an XP VM and the CLI tests, API tests and `codec_check`
+are run there.
 
 The GitHub Actions workflow runs the same matrix on Linux, Windows (MSVC and
 MinGW), macOS (Intel and Apple Silicon) and a sanitizer job.

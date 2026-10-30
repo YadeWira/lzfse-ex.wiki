@@ -38,7 +38,7 @@ Requires the 32-bit libc (`gcc-multilib` on Debian/Ubuntu). The command line
 tool uses 64-bit file offsets on 32-bit POSIX systems, so files larger than
 2 GiB can be read.
 
-## Linux ARM / ARM64
+## Linux ARM64
 
 Cross compilation with the GNU toolchains, running the tests under qemu-user:
 
@@ -50,7 +50,6 @@ cmake --build build-arm64 --parallel
 ctest --test-dir build-arm64 --output-on-failure
 ```
 
-For 32-bit ARM use `arm-linux-gnueabihf-gcc` and `qemu-arm`.
 
 ## Windows (MSVC)
 
@@ -60,8 +59,10 @@ cmake --build build --config Release --parallel
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Use `-A Win32` for 32-bit. The code builds with the Windows 7 SDK-era APIs
-(`_stat64`, `_read`, `_open`); Windows 7 or later is supported at runtime.
+Use `-A Win32` for 32-bit. The x86 build runs on Windows XP SP3 and later
+(it uses msvcrt APIs available there); the x86-64 build requires Windows 7 or
+later. Windows XP has been verified with the MinGW-w64 x86 build: the test
+suite, `codec_check` and roundtrips up to 10 MB pass on a real XP SP3 VM.
 
 ## Windows (MinGW-w64) and testing under Wine
 
@@ -101,7 +102,6 @@ builds and tests every available target:
 | `linux-x64`   | host GCC/Clang                   | native             |
 | `linux-x86`   | host compiler `-m32`             | native             |
 | `linux-arm64` | `aarch64-linux-gnu-gcc`          | `qemu-aarch64`     |
-| `linux-armhf` | `arm-linux-gnueabihf-gcc`        | `qemu-arm`         |
 | `windows-x64` | `x86_64-w64-mingw32-gcc`         | Wine               |
 | `windows-x86` | `i686-w64-mingw32-gcc`           | Wine               |
 | `sanitizers`  | host compiler, ASan + UBSan      | native             |

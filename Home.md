@@ -11,8 +11,8 @@ LZFSE) as a small C99 library plus a command line tool.
 
 | System  | Architectures                          | Toolchains                    |
 |---------|----------------------------------------|-------------------------------|
-| Linux   | x86, x86-64, ARM (hard float), ARM64   | GCC, Clang                    |
-| Windows | x86, x86-64 (Windows 7 or later)       | MSVC, MinGW-w64               |
+| Linux   | x86, x86-64, ARM64                     | GCC, Clang                    |
+| Windows | x86 (Windows XP SP3 or later), x86-64 (Windows 7 or later) | MSVC, MinGW-w64 |
 | macOS   | x86-64, ARM64                          | Apple Clang                   |
 
 ## Quick start
@@ -54,7 +54,9 @@ size_t n = lzfse_encode_buffer(dst, bound, src, src_size, NULL);
 
 The current stable release is **1.0.3**, integrated as the LZFSE codec of
 [zpaq-std 1.6.0](https://github.com/YadeWira/zpaq-std/releases/tag/v1.6.0)
-(its `-ma:lzfse` output is byte-for-byte identical to Apple's encoder). It has been validated by zpaq-std's
+(its `-ma:lzfse` output is byte-for-byte identical to Apple's encoder).
+Windows XP SP3 x86 is tested by hand; Linux ARM 32-bit is not supported.
+Only little-endian targets are supported. It has been validated by zpaq-std's
 `codec_check` (23,000+ damaged blocks under ASan/UBSan, no failures) and its
 encoder output is byte-for-byte identical to Apple's for inputs below 64 MiB.
 
