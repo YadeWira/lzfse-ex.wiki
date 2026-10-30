@@ -48,6 +48,7 @@ size_t n = lzfse_encode_buffer(dst, bound, src, src_size, NULL);
 - [Format and compatibility](Format-and-compatibility) — block types,
   byte-for-byte compatibility with Apple's encoder, limits
 - [Testing](Testing) — unit tests, `codec_check`, sanitizers, large inputs
+- [Performance](Performance) — measured ratio and speed, and what did not help
 - [Releases](Releases) — version history and what changed
 
 ## Status
