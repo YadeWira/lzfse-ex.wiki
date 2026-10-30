@@ -4,6 +4,7 @@ All releases: <https://github.com/YadeWira/lzfse-ex/releases>
 
 | Tag | Commit | Highlights |
 |-----|--------|------------|
+| [v1.0.4](https://github.com/YadeWira/lzfse-ex/releases/tag/v1.0.4) | `3459927` | CLI: `-v` no longer prints `inf`/`nan`. Decoder: distance check with integer offsets. Build: big-endian compile-time error. Optional `LZFSE_FAST_ENCODE` preset. Windows XP SP3 x86 tested; Linux ARM 32-bit dropped. |
 | [v1.0.3](https://github.com/YadeWira/lzfse-ex/releases/tag/v1.0.3) | `9588765` | Encoder: avoid negative shift exponent in `fse_init_encoder_table` when `k == 0` (UBSan). Tests: fix `codec_check` link on macOS without ASan. |
 | [v1.0.2](https://github.com/YadeWira/lzfse-ex/releases/tag/v1.0.2) | `9d9c71c` | Decoder: fix an 8-byte over-read in the FSE input stream on damaged data (inherited from Apple). Bundle `codec_check` as a CTest. |
 | [v1.0.1](https://github.com/YadeWira/lzfse-ex/releases/tag/v1.0.1) | `5799ebe` | Decoder: avoid unsigned pointer underflow in short-distance match copies (UBSan). Add `LZFSE_EX_VERSION_STRING`. CMake 3.5 / CMake 4 compatibility. |

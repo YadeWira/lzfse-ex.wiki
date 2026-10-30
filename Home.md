@@ -53,8 +53,8 @@ size_t n = lzfse_encode_buffer(dst, bound, src, src_size, NULL);
 
 ## Status
 
-The current stable release is **1.0.3**, integrated as the LZFSE codec of
-[zpaq-std 1.6.0](https://github.com/YadeWira/zpaq-std/releases/tag/v1.6.0)
+The current stable release is **1.0.4**. Version 1.0.3 is integrated as the
+LZFSE codec of [zpaq-std 1.6.0](https://github.com/YadeWira/zpaq-std/releases/tag/v1.6.0)
 (its `-ma:lzfse` output is byte-for-byte identical to Apple's encoder).
 Windows XP SP3 x86 is tested by hand; Linux ARM 32-bit is not supported.
 Only little-endian targets are supported. It has been validated by zpaq-std's
