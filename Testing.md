@@ -13,7 +13,7 @@ The suite has 18 tests:
 | Test | What it checks |
 |------|----------------|
 | `api` | `tests/api-tests.c`: sizes from 0 B to 300 KB, exact-size destinations, one-byte-short destinations, truncated streams, garbage input, encode into a too-small buffer |
-| `cli` | `tests/cli-tests.cmake`: empty file (encode/decode), empty file as decode input, garbage input, roundtrip, with timeouts to catch hangs |
+| `cli` | `tests/cli-tests.cmake`: empty file (encode/decode), empty file as decode input, garbage input, roundtrip, output = input refused (also through a symlink), a failed run leaves an existing output intact, no temporary files left behind, replaced output decodes back, with timeouts to catch hangs |
 | `codec_check` | zpaq-std's harness on repository files (see below) |
 | `roundtrip/*` | compress/decompress each file in `src/` and compare |
 

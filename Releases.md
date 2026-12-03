@@ -2,6 +2,8 @@
 
 All releases: <https://github.com/YadeWira/lzfse-ex/releases>
 
+The current release is **1.0.4** (2026-10-30).
+
 | Tag | Commit | Highlights |
 |-----|--------|------------|
 | [v1.0.4](https://github.com/YadeWira/lzfse-ex/releases/tag/v1.0.4) | `3459927` | CLI: `-v` no longer prints `inf`/`nan`. Decoder: distance check with integer offsets. Build: big-endian compile-time error. Optional `LZFSE_FAST_ENCODE` preset. Windows XP SP3 x86 tested; Linux ARM 32-bit dropped. |

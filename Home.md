@@ -1,64 +1,64 @@
 # lzfse-ex
 
-`lzfse-ex` is a fork of Apple's [LZFSE](https://github.com/lzfse/lzfse)
-reference implementation, focused on portable, robust builds and on keeping
-the on-disk format and the public API compatible with upstream.
+`lzfse-ex` is a maintained line of Apple's [LZFSE](https://github.com/lzfse/lzfse)
+reference codec: the same LZFSE format and C API, with portable builds, a
+hardened decoder and a command line tool that cannot destroy its input. It is
+lossless and has no external dependencies.
 
-It provides LZFSE compression (and the LZVN block format used internally by
-LZFSE) as a small C99 library plus a command line tool.
+| Case | Compressed size | Encode |
+|---|---|---|
+| Mixed corpus, 52.1 MB | 79.66% | 57.7 MB/s |
+| Repeated log lines, 40 MB | 5.33% | 116.4 MB/s |
+| Zeros, 40 MB | 24,835 B | 9.7 MB/s |
 
-## Supported platforms
+Numbers: version 1.0.4, Intel Xeon E5-2697A v4, Linux x86-64, single thread,
+end-to-end with the command line tool. Method: [Benchmarks](Benchmarks).
 
-| System  | Architectures                          | Toolchains                    |
-|---------|----------------------------------------|-------------------------------|
-| Linux   | x86, x86-64, ARM64                     | GCC, Clang                    |
-| Windows | x86 (Windows XP SP3 or later), x86-64 (Windows 7 or later) | MSVC, MinGW-w64 |
-| macOS   | x86-64, ARM64                          | Apple Clang                   |
+## What it guarantees
+
+- **Every stream any version wrote still decodes**, and so does every stream
+  Apple's encoder wrote. The format and the API are upstream's.
+- **Default output is byte-identical to Apple's** below 64 MiB. Above that the
+  encoder uses 256 KiB blocks (same format, different bytes) to keep 32-bit
+  offsets in range.
+- **Damaged input is rejected, not trusted.** The decoder returns an error
+  status instead of reading out of bounds, and the command line tool leaves no
+  partial output file.
 
 ## Quick start
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
+lzfse -encode -i file -o file.lzfse
+lzfse -decode -i file.lzfse -o file
 ```
 
-Command line tool:
-
-```sh
-build/lzfse -encode -i input.bin -o input.bin.lzfse
-build/lzfse -decode -i input.bin.lzfse -o output.bin
-```
-
-Library API:
-
-```c
-#include "lzfse.h"
-
-size_t bound = src_size + 12;
-uint8_t *dst = malloc(bound);
-size_t n = lzfse_encode_buffer(dst, bound, src, src_size, NULL);
-/* n is 0 on failure, otherwise the compressed size */
-```
+Build from source with `make` or CMake; see [Installing](Installing).
 
 ## Pages
 
-- [Building](Building) — per-platform builds, cross compilation, tests
-- [API](API) — public functions, scratch buffers, version macros
-- [Format and compatibility](Format-and-compatibility) — block types,
-  byte-for-byte compatibility with Apple's encoder, limits
+- [Installing](Installing) — build requirements, per-platform commands, release archive
+- [Using lzfse-ex](Using-lzfse-ex) — every flag, pipes, exit codes, file safety
+- [Compatibility and format](Compatibility-and-format) — block types, byte-identical output, limits
+- [Benchmarks](Benchmarks) — measured ratio and speed, and what did not help
+- [Safety and robustness](Safety-and-robustness) — fuzzing, sanitizers, damaged input, what it does not do
+- [Library API](Library-API) — functions, scratch buffers, status codes, version macros
+- [Platforms](Platforms) — supported systems, architectures and what CI runs
+- [Building](Building) — native and cross builds, Windows, build options
 - [Testing](Testing) — unit tests, `codec_check`, sanitizers, large inputs
-- [Performance](Performance) — measured ratio and speed, and what did not help
+- [Source layout](Source-layout) — what each file does
 - [Releases](Releases) — version history and what changed
+- [FAQ](FAQ) — frequent questions and where to report a bug
 
-## Status
+## The c-ex family
 
-The current stable release is **1.0.4**. Version 1.0.3 is integrated as the
-LZFSE codec of [zpaq-std 1.6.0](https://github.com/YadeWira/zpaq-std/releases/tag/v1.6.0)
-(its `-ma:lzfse` output is byte-for-byte identical to Apple's encoder).
-Windows XP SP3 x86 is tested by hand; Linux ARM 32-bit is not supported.
-Only little-endian targets are supported. It has been validated by zpaq-std's
-`codec_check` (23,000+ damaged blocks under ASan/UBSan, no failures) and its
-encoder output is byte-for-byte identical to Apple's for inputs below 64 MiB.
+`lzfse-ex` follows the c-ex standard for README, wiki and command line
+contract, shared with bcm-ex, heatshrink-ex, lizard-ex, lz5-ex, lzham-ex,
+ultra-fast-lzma2 and FreeArc-ex.
+
+## Downstream
+
+[zpaq-std](https://github.com/YadeWira/zpaq-std) 1.6.0 and later bundle
+`lzfse-ex` 1.0.3 as their LZFSE codec. Python bindings:
+[dimkr/pylzfse](https://github.com/dimkr/pylzfse).
 
 Licensed under the BSD 3-clause license, same as upstream.

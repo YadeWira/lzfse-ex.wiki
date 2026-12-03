@@ -1,9 +1,15 @@
 ### lzfse-ex
 
 - [Home](Home)
+- [Installing](Installing)
+- [Using lzfse-ex](Using-lzfse-ex)
+- [Compatibility and format](Compatibility-and-format)
+- [Benchmarks](Benchmarks)
+- [Safety and robustness](Safety-and-robustness)
+- [Library API](Library-API)
+- [Platforms](Platforms)
 - [Building](Building)
-- [API](API)
-- [Format and compatibility](Format-and-compatibility)
 - [Testing](Testing)
-- [Performance](Performance)
+- [Source layout](Source-layout)
 - [Releases](Releases)
+- [FAQ](FAQ)
